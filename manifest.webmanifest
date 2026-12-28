@@ -1,0 +1,10 @@
+{
+  "name": "Calcul des structures",
+  "short_name": "Structures",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b4f8a",
+  "theme_color": "#0b4f8a",
+  "icons": [{ "src": "icone.png", "sizes": "512x512", "type": "image/png" }]
+}

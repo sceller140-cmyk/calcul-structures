@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calcul des structures</title>
+<meta name="claude:search" content="Application de calcul des structures planes : treillis, poutres et portiques. On saisit noeuds, barres, appuis et charges, puis on lit les diagrammes N, V, M, la déformée et les réactions. Compare la méthode des forces et les éléments finis. Dessin sur papier quadrillé, bandeau bleu. Logiciel de RDM, structural analysis, frame calculator, FEM.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4f8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Structures">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <input id="titre" aria-label="Titre de la structure" autocomplete="off">
+  <button id="annuler" type="button" disabled>Annuler</button>
+  <button id="ouvrir-fichier" type="button">Fichier</button>
+</header>
+
+<main>
+  <section id="dessin">
+    <svg id="svg" role="img" aria-label="Dessin de la structure"></svg>
+    <p id="legende" aria-live="polite"></p>
+    <div class="choix" id="vues" role="group" aria-label="Vue"></div>
+    <div id="reglages">
+      <label>Méthode <select id="methode"><option>Éléments finis</option><option>Méthode des forces</option></select></label>
+      <label id="bloc-etat">État <select id="etat"></select></label>
+    </div>
+  </section>
+
+  <section id="panneau">
+    <p id="erreur" role="alert" hidden></p>
+    <div class="choix" id="onglets" role="group" aria-label="Rubrique"></div>
+    <div id="contenu"></div>
+  </section>
+</main>
+
+<dialog id="editeur" aria-labelledby="editeur-titre">
+  <form method="dialog" novalidate>
+    <h2 id="editeur-titre"></h2>
+    <div id="champs"></div>
+    <p id="editeur-erreur" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="supprimer" class="danger">Supprimer</button>
+      <button type="button" class="fermer">Fermer</button>
+      <button type="submit" class="principal">Valider</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="fichier" aria-labelledby="fichier-titre">
+  <h2 id="fichier-titre">Fichier</h2>
+  <label for="exemple">Ouvrir un exemple</label>
+  <select id="exemple"></select>
+  <button type="button" id="nouveau">Nouvelle structure vide</button>
+  <label for="import">Ouvrir un fichier .json (compatible avec la version PC)</label>
+  <input type="file" id="import" accept=".json,application/json">
+  <label for="donnees">Données de la structure, à copier ou à coller</label>
+  <textarea id="donnees" rows="6" spellcheck="false" autocapitalize="off"></textarea>
+  <p id="fichier-message" role="status"></p>
+  <div class="actions">
+    <button type="button" id="copier">Copier</button>
+    <button type="button" id="charger">Charger le texte</button>
+    <button type="button" id="telecharger">Télécharger</button>
+    <button type="button" class="fermer principal">Fermer</button>
+  </div>
+</dialog>
+
+<script src="calcul.js"></script>
+<script src="exemples.js"></script>
+<script src="dessin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
