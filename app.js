@@ -425,7 +425,7 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   });
   if (autonome && "serviceWorker" in navigator && location.protocol.startsWith("http"))
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
   // -------------------------------------------------------------- Démarrage
   try {
