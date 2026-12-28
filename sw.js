@@ -1,6 +1,6 @@
 /* Mode hors connexion : réseau d'abord (pour recevoir les mises à jour), copie locale sinon. */
 const CACHE = "structures";
-const FICHIERS = ["./", "index.html", "style.css", "calcul.js", "exemples.js", "dessin.js", "app.js",
+const FICHIERS = ["./", "index.html", "style.css", "compat.js", "calcul.js", "exemples.js", "dessin.js", "app.js",
                   "icone.png", "manifest.webmanifest"];
 
 self.addEventListener("install", e => {

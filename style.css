@@ -1,27 +1,55 @@
 :root {
-  color-scheme: light dark;
-  --fond: light-dark(#ffffff, #0f1217);
-  --encre: light-dark(#10131a, #eceff4);
-  --discret: light-dark(#56606e, #a3adbb);
-  --trait: light-dark(#d5dbe3, #333b47);
-  --grille: light-dark(#e6eef6, #1b2430);
+  color-scheme: light;
   --bleu: #0b4f8a;
-  --lien: light-dark(#0b4f8a, #7db8ee);
-  --actif: light-dark(#e3eef8, #1c3650);
-  --charge: light-dark(#c1121f, #ff7a80);
-  --appui: light-dark(#4d5a68, #a9b5c3);
-  --N: light-dark(#6a1b9a, #cf95ec);
-  --V: light-dark(#b34700, #ffa75e);
-  --M: light-dark(#0b4f8a, #7db8ee);
+  --fond: #ffffff;
+  --encre: #10131a;
+  --discret: #56606e;
+  --trait: #d5dbe3;
+  --grille: #e6eef6;
+  --lien: #0b4f8a;
+  --charge: #c1121f;
+  --appui: #4d5a68;
+  --N: #6a1b9a;
+  --V: #b34700;
+  --M: #0b4f8a;
 }
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
+/* Thème sombre : réglage de l'appareil, ou choix imposé par la page hôte */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --fond: #0f1217;
+    --encre: #eceff4;
+    --discret: #a3adbb;
+    --trait: #333b47;
+    --grille: #1b2430;
+    --lien: #7db8ee;
+    --charge: #ff7a80;
+    --appui: #a9b5c3;
+    --N: #cf95ec;
+    --V: #ffa75e;
+    --M: #7db8ee;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --fond: #0f1217;
+  --encre: #eceff4;
+  --discret: #a3adbb;
+  --trait: #333b47;
+  --grille: #1b2430;
+  --lien: #7db8ee;
+  --charge: #ff7a80;
+  --appui: #a9b5c3;
+  --N: #cf95ec;
+  --V: #ffa75e;
+  --M: #7db8ee;
+}
 
 * { box-sizing: border-box; min-width: 0; }
 body {
   margin: 0; background: var(--fond); color: var(--encre);
   font: 16px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif;
-  overflow-x: clip; -webkit-text-size-adjust: 100%;
+  overflow-x: hidden; overflow-x: clip; -webkit-text-size-adjust: 100%;
   padding-bottom: env(safe-area-inset-bottom);
 }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -48,7 +76,7 @@ header :focus-visible { outline-color: #fff; }
 main { display: grid; grid-template-columns: minmax(0, 1fr); }
 #dessin { padding: 0 max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left)); }
 #svg {
-  display: block; width: calc(100% + 24px); margin: 0 -12px; height: clamp(260px, 44svh, 460px);
+  display: block; width: calc(100% + 24px); margin: 0 -12px; height: clamp(260px, 44vh, 460px); height: clamp(260px, 44svh, 460px);
   touch-action: pan-y; user-select: none; -webkit-user-select: none;
 }
 #legende { margin: 4px 0 10px; min-height: 2.8em; font-size: 14px; color: var(--discret); font-variant-numeric: tabular-nums; }
@@ -87,8 +115,13 @@ table.large-nom td:first-child { white-space: normal; min-width: 8.5em; }
 .note { font-size: 14px; color: var(--discret); }
 
 dialog {
-  width: min(480px, 100vw - 24px); max-height: 90svh; overflow-y: auto; border: 0; border-radius: 14px;
+  width: min(480px, 100vw - 24px); max-height: 90vh; max-height: 90svh; overflow-y: auto; border: 0; border-radius: 14px;
   padding: 18px; background: var(--fond); color: var(--encre);
+}
+.sans-dialog dialog { display: none; }
+.sans-dialog dialog[open] {
+  display: block; position: fixed; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 200vmax #0008; -webkit-overflow-scrolling: touch;
 }
 dialog::backdrop { background: #0008; }
 dialog h2 { margin: 0 0 12px; }
@@ -114,6 +147,6 @@ textarea { border: 1px solid var(--trait); border-radius: 8px; background: var(-
 @media (min-width: 860px) {
   main { grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr); align-items: start; }
   #dessin { position: sticky; top: 0; }
-  #svg { height: calc(100svh - 270px); min-height: 320px; }
-  #panneau { border-top: 0; border-left: 1px solid var(--trait); min-height: calc(100svh - 62px); }
+  #svg { height: calc(100vh - 270px); height: calc(100svh - 270px); min-height: 320px; }
+  #panneau { border-top: 0; border-left: 1px solid var(--trait); min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); }
 }

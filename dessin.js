@@ -127,7 +127,7 @@ const Dessin = (() => {
       let choix;
       for (const [dx, dy] of [[0, 0], [0, -15], [0, 15], [l * .7, 0], [-l * .7, 0], [l * .6, -15], [-l * .6, -15], [l * .6, 15], [-l * .6, 15], [0, -30], [0, 30]]) {
         const c = [borne(x + dx, l / 2 + 2, W - l / 2 - 2), borne(y + dy, h / 2 + 2, H - h / 2 - 2)];
-        choix ??= c;
+        if (!choix) choix = c;
         if (places.every(p => Math.abs(p.x - c[0]) > (p.l + l) / 2 || Math.abs(p.y - c[1]) > h)) { choix = c; break; }
       }
       places.push({ x: choix[0], y: choix[1], l });
