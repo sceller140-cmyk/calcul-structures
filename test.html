@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Diagnostic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="font: 18px/1.5 sans-serif; margin: 16px; background: #fff; color: #000">
+<h1 style="font-size: 24px">Diagnostic</h1>
+<p>1. Page reçue : OK</p>
+<div id="r"></div>
+<script>
+// Écrit volontairement en JavaScript ancien : cette page doit marcher partout.
+var r = document.getElementById("r"), n = 1;
+function dire(t) { var p = document.createElement("p"); p.textContent = (++n) + ". " + t; r.appendChild(p); }
+window.onerror = function (m, f, l) { dire("ERREUR : " + m + " (" + String(f).split("/").pop() + ", ligne " + l + ")"); };
+var version = /OS (\d+[_.]\d+)|Version\/([\d.]+)/.exec(navigator.userAgent);
+dire("JavaScript : OK, " + (version ? version[0].replace("_", ".") : "version inconnue"));
+
+function script(nom, suite) {
+  var s = document.createElement("script"), debut = Date.now();
+  s.src = nom + "?t=" + debut;
+  s.onload = function () { dire(nom + " : OK, " + (Date.now() - debut) + " ms"); setTimeout(suite, 50); };
+  s.onerror = function () { dire(nom + " : NON REÇU"); setTimeout(suite, 50); };
+  document.body.appendChild(s);
+}
+function essai(nom, f) { try { dire(nom + " : " + f()); } catch (e) { dire(nom + " : ERREUR " + e.message); } }
+
+setTimeout(function () {
+  script("compat.js", function () { script("calcul.js", function () { script("exemples.js", function () { script("dessin.js", function () {
+    essai("Calcul", function () { return Calcul.calculerMEF(EXEMPLES[9].structure).extremes("CD")[2][1].toFixed(2) + " (attendu 71.16)"; });
+    setTimeout(function () {
+      essai("Dessin", function () {
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("style", "display:block;width:100%;height:200px;--encre:#000;--fond:#fff;--charge:#c00;--trait:#ccc;--appui:#555;--grille:#eee");
+        r.appendChild(svg);
+        Dessin.tracer(svg, EXEMPLES[9].structure, "Modèle", null);
+        return "OK, largeur " + svg.clientWidth;
+      });
+      setTimeout(function () {
+        dire("L'application doit apparaître dans le cadre ci-dessous :");
+        var f = document.createElement("iframe");
+        f.setAttribute("style", "width:100%;height:420px;border:2px solid #c00");
+        f.onload = function () {
+          var d = f.contentDocument, l = d && d.getElementById("legende");
+          dire("Application chargée : " + (l ? l.textContent.slice(0, 40) : "VIDE"));
+          dire("FIN. Envoyez une capture de toute cette page.");
+        };
+        f.src = "./";
+        r.appendChild(f);
+      }, 100);
+    }, 100);
+  }); }); }); });
+}, 100);
+</script>
+</body>
+</html>
